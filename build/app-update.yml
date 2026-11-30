@@ -1,0 +1,5 @@
+owner: grahamhacky
+repo: Flower-for-discord
+provider: github
+releaseType: release
+updaterCacheDirName: flower-discord-updater

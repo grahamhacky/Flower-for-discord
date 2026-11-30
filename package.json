@@ -1,0 +1,60 @@
+{
+  "name": "flower-discord",
+  "productName": "Flower Discord",
+  "version": "1.2.0",
+  "description": "Flower for Discord: a Discord desktop client with themes, plugins and privacy tweaks",
+  "main": "main.js",
+  "author": "Vizezx",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/units.test.js",
+    "dist": "electron-builder --win --publish never",
+    "e2e": "FLOWER_DISCORD_URL=\"file://$PWD/test/mock-discord.html\" FLOWER_TEST_SCRIPT=\"$PWD/test/e2e.js\" electron . --user-data-dir=.e2e-data"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.flowerclient.discord",
+    "productName": "Flower Discord",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "themes/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Flower Discord"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "grahamhacky",
+        "repo": "Flower-for-discord",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

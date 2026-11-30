@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'" />
+  <title>Flower Discord</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/instrument-serif/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/instrument-serif/400-italic.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/500.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro">
+  <canvas id="bloom" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="intro-caption mono" aria-hidden="true"><span>flower</span><span class="dim">discord</span></div>
+  <p class="intro-status mono" id="intro-status" aria-live="polite">connecting to discord</p>
+
+  <header class="titlebar">
+    <div class="brand"><span class="glyph">✿</span> flower<span class="dim">/discord</span><span class="mention" id="mention" hidden></span><span class="tb-flag mono" id="flag-quiet" hidden title="Notifications are paused">quiet</span><span class="tb-flag mono" id="flag-focus" hidden title="Focus mode (Ctrl Shift B)">focus</span></div>
+    <div class="drag"><span class="where mono" id="where"></span></div>
+    <div class="tools">
+      <button class="tool" id="t-reload" title="Reload Discord (Ctrl R)" aria-label="Reload Discord">
+        <svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5V5h-2.5"/></svg>
+      </button>
+      <button class="tool" id="t-pin" title="Keep on top" aria-label="Keep on top" aria-pressed="false">
+        <svg viewBox="0 0 16 16"><path d="M9.5 2.5l4 4-2 .8-2.3 2.3.3 2.9-1 1L5.9 9.9 2.5 13.5M8.5 13.5L2.5 7.5l1-1 2.9.3 2.3-2.3z"/></svg>
+      </button>
+      <button class="tool flower-btn" id="t-flower" title="Flower (Ctrl Shift F)">
+        <span class="glyph">✿</span><span class="lbl">Flower</span>
+      </button>
+    </div>
+    <div class="win">
+      <button data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></button>
+      <button data-win="maximize" aria-label="Maximize"><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7"/></svg></button>
+      <button data-win="close" class="close" aria-label="Close"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Sections">
+    <button class="nav active" data-page="home" title="Home">
+      <svg viewBox="0 0 24 24"><path d="M12 4.5c1.6 0 2.6 1.4 2.6 3 1.5-.6 3.2.1 3.6 1.6.5 1.6-.6 2.9-2 3.3 1 1.2 1 3-.3 4-1.3 1-3 .6-3.9-.6-.9 1.2-2.6 1.6-3.9.6-1.3-1-1.3-2.8-.3-4-1.4-.4-2.5-1.7-2-3.3.4-1.5 2.1-2.2 3.6-1.6 0-1.6 1-3 2.6-3z"/><circle cx="12" cy="11.6" r="1.6"/></svg><span>Home</span>
+    </button>
+    <button class="nav" data-page="plugins" title="Plugins">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/></svg><span>Plugins</span>
+    </button>
+    <button class="nav" data-page="themes" title="Themes">
+      <svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-1.9-.4-1 .2-2.1 1.3-2.1H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.5-8.5-9.5z"/><circle cx="8" cy="11" r="1.1"/><circle cx="11" cy="7.6" r="1.1"/><circle cx="15.2" cy="8.4" r="1.1"/></svg><span>Themes</span>
+    </button>
+    <button class="nav" data-page="backdrop" title="Backdrop">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 15.5c-1.6-1.2-3-2.4-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.6-1.4 2.8-3 4z"/></svg><span>Backdrop</span>
+    </button>
+    <button class="nav" data-page="settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span>
+    </button>
+    <div class="rail-foot mono" id="build-tag">v1.0</div>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <p class="chips mono"><span class="chip"><i id="conn-dot"></i><span id="chip-branch">Stable</span></span><span class="chip" id="chip-theme">Flower</span><span class="chip" id="chip-plugins">4 plugins</span></p>
+        <h1 class="wordmark"><em>Flower</em></h1>
+        <p class="lede">Discord in the Flower look. Themes, a few quiet plugins and less tracking, in a window that stays out of your way.</p>
+        <div class="play-wrap">
+          <button class="play" id="open-discord">
+            <span class="play-label">Open Discord</span>
+            <span class="play-sub mono"><kbd>Esc</kbd></span>
+          </button>
+          <div class="status">
+            <div class="bar"><i id="bar"></i></div>
+            <p class="mono" id="status-text">Connecting to Discord</p>
+          </div>
+        </div>
+      </div>
+      <dl class="facts mono">
+        <div><dt>Theme</dt><dd id="fact-theme">Flower</dd></div>
+        <div><dt>Plugins on</dt><dd id="fact-plugins">0</dd></div>
+        <div><dt>Tracking blocked</dt><dd id="fact-blocked">0 requests</dd></div>
+      </dl>
+    </section>
+
+    <!-- PLUGINS -->
+    <section class="page" id="page-plugins">
+      <div class="page-head">
+        <h2>Plugins</h2>
+        <p>Small changes to Discord. They apply as soon as you flip them, no restart.</p>
+      </div>
+      <div class="rows" id="plugin-rows"></div>
+      <p class="foot-note">Discord changes its layout often. If a plugin stops hiding something, it's usually because Discord renamed it — the rest keeps working.</p>
+    </section>
+
+    <!-- THEMES -->
+    <section class="page" id="page-themes">
+      <div class="page-head row">
+        <div>
+          <h2>Themes</h2>
+          <p>Pick a look. Your own <em>.css</em> files work too, including BetterDiscord themes.</p>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="theme-folder">Open folder</button>
+          <button class="ghost" id="theme-import">Add .css file</button>
+        </div>
+      </div>
+      <div class="group">Built in</div>
+      <div class="presets themes-grid" id="theme-builtin"></div>
+      <div class="builder" id="builder" hidden>
+        <div class="builder-text"><b>Make your own</b><span>Flower works out every other shade from these two.</span></div>
+        <label class="color-pick big"><input type="color" id="ct-bg" /><span>Background</span></label>
+        <label class="color-pick big"><input type="color" id="ct-accent" /><span>Accent</span></label>
+        <div class="builder-preview" id="ct-preview"></div>
+      </div>
+      <div class="group">Accent colour <span>recolours buttons, links and mentions</span></div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Accent</b><span>Works with any theme</span></div>
+          <div class="control accent-row">
+            <div class="dots" id="accent-dots"></div>
+            <label class="color-pick" title="Any colour"><input type="color" id="accent-input" value="#e85d8a" /><span>Custom</span></label>
+            <button class="ghost" id="accent-reset">Theme default</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">Your themes <span id="theme-count"></span></div>
+      <div class="url-row">
+        <input type="url" id="theme-url" placeholder="Paste a link to a .css theme (GitHub links work)" spellcheck="false" />
+        <button class="ghost" id="theme-url-add">Add from link</button>
+      </div>
+      <div class="rows single" id="theme-files"></div>
+      <div class="group">Quick CSS <span>applies as you type</span></div>
+      <div class="css-wrap">
+        <textarea id="quick-css" class="mono" spellcheck="false" placeholder="/* Anything here is added on top of your theme. */&#10;[class*=&quot;chatContent&quot;] { font-size: 15px; }"></textarea>
+      </div>
+    </section>
+
+    <!-- BACKDROP -->
+    <section class="page" id="page-backdrop">
+      <div class="page-head">
+        <h2>Backdrop</h2>
+        <p>What sits behind Discord. The <em>living flower</em> slowly turns behind your chats.</p>
+      </div>
+
+      <div class="group">Living flower <span>the spinning ASCII flower behind Discord</span></div>
+      <div class="settings" id="fb-settings">
+        <div class="field">
+          <div class="label"><b>Show the flower</b><span>Discord's panels turn see-through over it</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" id="fb-on" /><span></span></label></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Flower</b><span>Match follows your Flower setting</span></div>
+          <div class="control"><div class="seg" role="radiogroup" id="fb-flower"></div></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Where</b><span>Right keeps it out from behind your messages</span></div>
+          <div class="control"><div class="seg" role="radiogroup" id="fb-position">
+            <button role="radio" data-v="left">Left</button><button role="radio" data-v="center">Centre</button><button role="radio" data-v="right">Right</button>
+          </div></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Size</b></div>
+          <div class="control"><div class="seg" role="radiogroup" id="fb-size">
+            <button role="radio" data-v="small">Small</button><button role="radio" data-v="medium">Medium</button><button role="radio" data-v="large">Large</button>
+          </div></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Spin speed</b><span>0 holds it still</span></div>
+          <div class="control range"><input type="range" id="fb-speed" min="0" max="300" step="10" /><output class="mono" id="fb-speed-out">1×</output></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Brightness</b><span>Lower if it pulls focus from chat</span></div>
+          <div class="control range"><input type="range" id="fb-bright" min="15" max="100" step="5" /><output class="mono" id="fb-bright-out">85%</output></div>
+        </div>
+        <div class="field fb-opt">
+          <div class="label"><b>Smoothness</b><span>30 fps uses less battery and CPU</span></div>
+          <div class="control"><div class="seg" role="radiogroup" id="fb-fps">
+            <button role="radio" data-v="30">30 fps</button><button role="radio" data-v="60">60 fps</button>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="group">Wallpaper <span>a picture behind Discord, under the flower</span></div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Image</b><span>PNG, JPG or WebP. Discord's panels turn see-through over it.</span></div>
+          <div class="control wall-row">
+            <div class="wall-thumb" id="wall-thumb"><span class="mono">none</span></div>
+            <div class="wall-actions">
+              <button class="ghost" id="wall-choose">Choose image</button>
+              <button class="ghost danger" id="wall-clear" hidden>Remove</button>
+              <label class="switch" id="wall-on-wrap" hidden title="Show wallpaper"><input type="checkbox" id="wall-on" /><span></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="field wall-tune">
+          <div class="label"><b>Darken</b><span>Keeps text readable</span></div>
+          <div class="control range"><input type="range" id="wall-dim" min="0" max="85" step="5" /><output class="mono" id="wall-dim-out">50%</output></div>
+        </div>
+        <div class="field wall-tune">
+          <div class="label"><b>Blur</b><span>Softens busy pictures</span></div>
+          <div class="control range"><input type="range" id="wall-blur" min="0" max="30" step="1" /><output class="mono" id="wall-blur-out">8px</output></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <h2>Settings</h2>
+        <p>How Flower runs Discord.</p>
+      </div>
+
+      <div class="group">Discord</div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Release</b><span>Stable, or Discord's test builds</span></div>
+          <div class="control"><div class="seg" role="radiogroup" id="branch-seg">
+            <button role="radio" data-v="stable">Stable</button><button role="radio" data-v="ptb">PTB</button><button role="radio" data-v="canary">Canary</button>
+          </div></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Zoom</b><span>Ctrl + and Ctrl − work too</span></div>
+          <div class="control range"><input type="range" id="zoom" min="70" max="150" step="5" /><output class="mono" id="zoom-out">100%</output></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Font</b><span>Used by the Custom font plugin</span></div>
+          <div class="control"><input type="text" id="font" placeholder="Inter" maxlength="60" /></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Spellcheck</b><span>Underlines typos as you write</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="spellcheck" /><span></span></label></div>
+        </div>
+      </div>
+
+      <div class="group">Window</div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Close to tray</b><span>Closing the window keeps Discord running</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="minimizeToTray" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Open when Windows starts</b><span>Starts with your PC</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="openAtLogin" /><span></span></label>
+            <label class="check"><input type="checkbox" data-key="startMinimized" /><span></span>in the tray</label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Keep on top</b><span>Discord stays above other windows. The pin in the title bar does the same.</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="alwaysOnTop" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Focus mode</b><span>Hides servers, channels and members. <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd></span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="focus" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Window see-through</b><span>Lets your desktop show through Flower</span></div>
+          <div class="control range"><input type="range" id="opacity" min="40" max="100" step="5" /><output class="mono" id="opacity-out">100%</output></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Bloom intro</b><span>The flower opening when Flower starts</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="intro" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Flower</b><span>Which flower grows here</span></div>
+          <div class="control"><div class="seg" role="radiogroup" id="bloom-seg"></div></div>
+        </div>
+      </div>
+
+      <div class="group">Notifications</div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Pause notifications</b><span>No pop-ups or ping sounds until you turn it back on. Calls still ring through voice.</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" id="q-pause" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Quiet hours</b><span>Pauses them every day between these times</span></div>
+          <div class="control inline q-row"><label class="switch"><input type="checkbox" id="q-on" /><span></span></label>
+            <input type="time" id="q-from" class="mono" /><span class="x">to</span><input type="time" id="q-to" class="mono" />
+            <span class="hk-state mono" id="q-state"></span></div>
+        </div>
+      </div>
+
+      <div class="group">Hotkeys <span>work even while you're in a game</span></div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Global hotkeys</b><span>Mute and deafen without switching to Discord</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" id="hk-on" /><span></span></label></div>
+        </div>
+        <div class="field hk-field">
+          <div class="label"><b>Mute</b><span>Click the box, then press your keys</span></div>
+          <div class="control inline"><input type="text" class="hk mono" id="hk-mute" data-hk="mute" readonly /><span class="hk-state mono" id="hk-mute-state"></span></div>
+        </div>
+        <div class="field hk-field">
+          <div class="label"><b>Deafen</b><span>Click the box, then press your keys</span></div>
+          <div class="control inline"><input type="text" class="hk mono" id="hk-deafen" data-hk="deafen" readonly /><span class="hk-state mono" id="hk-deafen-state"></span></div>
+        </div>
+      </div>
+
+      <div class="group">Screen share &amp; performance</div>
+      <div class="settings">
+        <div class="field" id="audio-field">
+          <div class="label"><b>Share sound</b><span>Send your PC's audio with a screen share</span></div>
+          <div class="control"><label class="switch"><input type="checkbox" data-key="shareAudio" /><span></span></label></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Hardware acceleration</b><span>Turn off if Discord flickers or goes black</span></div>
+          <div class="control inline"><label class="switch"><input type="checkbox" data-key="hardwareAcceleration" /><span></span></label>
+            <button class="ghost" id="relaunch" hidden>Restart to apply</button></div>
+        </div>
+      </div>
+
+      <div class="group">Backup</div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Flower settings</b><span>Save your theme, plugins and setup to a file, or load one on another PC</span></div>
+          <div class="control inline"><button class="ghost" id="export">Save to file</button><button class="ghost" id="import">Load from file</button></div>
+        </div>
+      </div>
+
+      <div class="group">Data</div>
+      <div class="settings">
+        <div class="field">
+          <div class="label"><b>Clear cache</b><span>Frees space and fixes stale images. You stay signed in.</span></div>
+          <div class="control"><button class="ghost" id="clear-cache">Clear cache</button></div>
+        </div>
+        <div class="field">
+          <div class="label"><b>Sign out</b><span>Removes your Discord login and all saved data from Flower</span></div>
+          <div class="control inline"><button class="ghost danger" id="sign-out">Sign out</button><span class="confirm mono" id="sign-out-confirm" hidden>Click again to confirm</span></div>
+        </div>
+      </div>
+
+      <div class="group">Shortcuts</div>
+      <div class="settings keys">
+        <div><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd><span>Open or close Flower</span></div>
+        <div><kbd>Esc</kbd><span>Back to Discord</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>R</kbd><span>Reload Discord</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd><span>Focus mode</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, out, reset</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd><span>Developer tools, for theme work</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Alt</kbd> <kbd>M</kbd><span>Mute, from anywhere (when on)</span></div>
+        <div><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Alt</kbd> <kbd>D</kbd><span>Deafen, from anywhere (when on)</span></div>
+      </div>
+      <p class="foot-note mono" id="versions"></p>
+    </section>
+  </main>
+
+  <!-- screen share picker -->
+  <section class="overlay picker" id="picker" hidden aria-modal="true" role="dialog" aria-labelledby="picker-title">
+    <div class="picker-card">
+      <div class="picker-head">
+        <div>
+          <h2 id="picker-title">Share your screen</h2>
+          <p>Pick a screen or a window. Discord asks about quality next.</p>
+        </div>
+        <div class="seg small" role="tablist" id="picker-tabs">
+          <button role="tab" data-v="screen" aria-checked="true">Screens <span id="n-screen"></span></button>
+          <button role="tab" data-v="window" aria-checked="false">Windows <span id="n-window"></span></button>
+        </div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="picker-foot">
+        <label class="check" id="picker-audio-wrap"><input type="checkbox" id="picker-audio" /><span></span>Share sound</label>
+        <div class="grow"></div>
+        <button class="ghost" id="picker-cancel">Cancel</button>
+        <button class="primary-sm" id="picker-share" disabled>Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- connection problem -->
+  <section class="overlay offline" id="offline" hidden>
+    <pre class="ascii mono" aria-hidden="true">   .   ,
+ .  \ | /  .
+  -- (  ) --
+ '  / | \  '
+      |</pre>
+    <h2>Discord didn't load</h2>
+    <p class="mono" id="offline-why">Check your connection, then try again.</p>
+    <div class="actions"><button class="play small" id="retry"><span class="play-label">Try again</span></button></div>
+  </section>
+
+  <div class="update-banner" id="update-banner" hidden>
+    <span class="update-dot"></span><span id="update-text">An update is ready</span>
+    <button class="update-btn" id="update-btn">Update</button>
+    <button class="update-x" id="update-x" aria-label="Dismiss">×</button>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="bloom.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

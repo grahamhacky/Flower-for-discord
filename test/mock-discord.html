@@ -1,0 +1,65 @@
+<!doctype html>
+<html class="theme-dark visual-refresh">
+<head>
+<meta charset="utf-8" />
+<title>(2) Discord | #general | Flower Club</title>
+<style>
+  /* Stand-in for Discord's page, using the same variable and class names Flower targets. */
+  :root { --background-base-lowest: #1e1f22; --background-base-lower: #2b2d31; --background-base-low: #313338; --background-surface-high: #383a40; --text-default: #dbdee1; --text-muted: #949ba4; --brand-500: #5865f2; --interactive-normal: #b5bac1; }
+  html, body { margin: 0; height: 100%; font: 15px/1.4 system-ui, sans-serif; color: var(--text-default); }
+  #app-mount { display: flex; height: 100%; background: var(--background-base-lowest); }
+  .guilds_x1 { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 12px; }
+  .guilds_x1 i { width: 48px; height: 48px; border-radius: 16px; background: var(--background-surface-high); display: block; }
+  .guilds_x1 i.b { background: var(--brand-500); }
+  .sidebar_a2 { width: 240px; background: var(--background-base-lower); padding: 16px 10px; color: var(--interactive-normal); }
+  .sidebar_a2 div { padding: 6px 8px; border-radius: 6px; }
+  .sidebar_a2 div.sel { background: rgba(255,255,255,0.06); color: var(--text-default); }
+  .chat_b3 { flex: 1; background: var(--background-base-low); display: flex; flex-direction: column; }
+  .chatContent_c4 { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end; }
+  li { list-style: none; display: flex; gap: 14px; }
+  li .av { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-500); flex: none; }
+  li b { display: block; } li small { color: var(--text-muted); }
+  .channelTextArea_d5 { margin: 0 16px 20px; padding: 12px 16px; border-radius: 8px; background: var(--background-surface-high); color: var(--text-muted); display: flex; gap: 12px; }
+  .channelTextArea_d5 span:first-child { flex: 1; }
+  .nowPlayingColumn_e6 { width: 300px; background: var(--background-base-lower); padding: 16px; }
+  a { color: var(--brand-500); }
+</style>
+</head>
+<body>
+<div id="app-mount">
+  <nav class="guilds_x1" aria-label="Servers sidebar"><i class="b"></i><i></i><i></i><i></i><a href="/store" id="nitro">Nitro</a></nav>
+  <aside class="sidebar_a2"><section aria-label="User area" class="panels_q1"><button aria-label="Mute" id="mute" onclick="this.setAttribute('aria-label', this.getAttribute('aria-label') === 'Mute' ? 'Unmute' : 'Mute')">mic</button><button aria-label="Deafen" id="deafen" onclick="this.setAttribute('aria-label', this.getAttribute('aria-label') === 'Deafen' ? 'Undeafen' : 'Deafen')">hp</button></section><div># announcements</div><div class="sel"># general</div><div># clips</div><div># off-topic</div></aside>
+  <section class="chat_b3">
+    <ol class="chatContent_c4">
+      <li id="chat-messages-1"><span class="av"></span><div><b>Vizezx <span class="clanTag_k2" id="tag">FLWR</span> <small>Today</small></b><img class="avatarDecoration_j7" id="deco" alt="" /><div id="message-content-1">Flower for Discord is live, tell me what you think</div></div></li>
+      <li id="chat-messages-2"><span class="av"></span><div><b>grahamhacky <small>Today</small></b><div id="message-content-2">the rose theme goes hard. <a href="https://example.com">link</a></div></div></li>
+    </ol>
+    <div class="channelTextArea_d5"><span>Message #general</span><button aria-label="Send a gift" id="gift">gift</button><button aria-label="Open sticker picker">sticker</button><div class="channelAppLauncher_z9">apps</div></div>
+  </section>
+  <aside class="nowPlayingColumn_e6"><b>Active Now</b></aside>
+</div>
+<script>
+  window.__realN = window.Notification;
+  // report what's visible so the test can check plugins and themes took effect
+  fetch('https://discord.com/api/v9/science', { method: 'POST' }).catch(() => {});
+  fetch('https://discord.com/api/v9/channels/123/typing', { method: 'POST' }).catch(() => {});
+  window.__flowerProbe = () => {
+    const vis = (sel) => { const el = document.querySelector(sel); return !!el && getComputedStyle(el).display !== 'none'; };
+    return {
+      gift: vis('#gift'), nitro: vis('#nitro'), activity: vis('.nowPlayingColumn_e6'), apps: vis('.channelAppLauncher_z9'),
+      chatBg: getComputedStyle(document.querySelector('.chat_b3')).backgroundColor,
+      brand: getComputedStyle(document.documentElement).getPropertyValue('--brand-500').trim(),
+      blur: getComputedStyle(document.querySelector('#message-content-1')).filter,
+      hooked: !!window.__flowerHooked,
+      tag: vis('#tag'), deco: vis('#deco'),
+      mute: document.querySelector('#mute').getAttribute('aria-label'),
+      flower: (() => { const c = document.getElementById('flower-bg'); return c ? { on: true, w: c.width, opacity: c.style.opacity, paused: !!(window.__flowerBg && window.__flowerBg.b.paused), state: window.__flowerBg && window.__flowerBg.b.state } : { on: false }; })(),
+      leaked: typeof window.FlowerBloom !== 'undefined',
+      guilds: vis('.guilds_x1'),
+      quietNote: (() => { const n = new Notification('test'); return n instanceof EventTarget && typeof n.close === 'function' && !(n instanceof window.__realN); })(),
+      wall: getComputedStyle(document.body, '::before').backgroundImage.slice(0, 30),
+    };
+  };
+</script>
+</body>
+</html>

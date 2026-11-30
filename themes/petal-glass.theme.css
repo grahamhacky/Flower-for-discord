@@ -1,0 +1,38 @@
+/**
+ * @name Petal Glass
+ * @author Vizezx
+ * @description Flower colours with a soft rose glow behind the chat
+ * @version 1.0.0
+ */
+
+/* Example theme file. Copy it, rename it, and change anything — Flower reloads it as you save. */
+
+:root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
+  --petal-bg: #0d0a0e;
+  --petal-panel: rgba(28, 22, 28, 0.72);
+  --petal-accent: #e85d8a;
+  --petal-soft: #f4a6c0;
+
+  --background-primary: transparent !important;
+  --background-secondary: var(--petal-panel) !important;
+  --background-secondary-alt: rgba(20, 16, 20, 0.85) !important;
+  --background-tertiary: var(--petal-bg) !important;
+  --background-floating: #161116 !important;
+  --channeltextarea-background: rgba(255, 245, 250, 0.05) !important;
+  --background-base-lowest: var(--petal-bg) !important;
+  --background-base-lower: var(--petal-panel) !important;
+  --background-base-low: transparent !important;
+  --background-surface-high: #1a151a !important;
+  --chat-background-default: transparent !important;
+  --input-background-default: rgba(255, 245, 250, 0.05) !important;
+  --brand-500: var(--petal-accent) !important;
+  --brand-experiment: var(--petal-accent) !important;
+  --text-link: var(--petal-soft) !important;
+}
+
+#app-mount {
+  background:
+    radial-gradient(60% 50% at 78% 18%, rgba(232, 93, 138, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 15% 90%, rgba(159, 216, 180, 0.07), transparent 70%),
+    #0d0a0e !important;
+}
